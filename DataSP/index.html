@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penyewaan Simpel Project</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      color: #000;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .header {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .header span {
+      color: red;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #999;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    input::placeholder {
+      color: #aaa;
+    }
+
+    .gender-group {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+
+    .gender-group label {
+      font-weight: normal;
+      margin-right: 20px;
+    }
+
+    .buttons {
+      text-align: right;
+    }
+
+    button {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      SIMPEL <span>PROJECT</span><br>
+      Form Penyewaan
+    </div>
+
+    <form id="form">
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" name="nama" placeholder="Nama Kamu" required>
+
+      <label for="instansi">Instansi</label>
+      <input type="text" id="instansi" name="instansi" placeholder="Lembaga/Jurusan Kamu" required>
+
+      <label for="alamat">Alamat</label>
+      <input type="text" id="alamat" name="alamat" placeholder="Alamat Kamu" required>
+
+      <label for="nohp">No HP</label>
+      <input type="tel" id="nohp" name="nohp" placeholder="No HP/WhatsApp Kamu" required>
+
+      <label for="item">Item Disewa</label>
+      <select name="item" id="item" required>
+        <option value="">-Pilih Item Disewa-</option>
+        <option value="Jas Formal">Jas Formal</option>
+        <option value="Dasi Hitam Slim">Dasi Hitam Slim</option>
+        <option value="Dasi Hitam Kilap">Dasi Hitam Kilap</option>
+        <option value="Dasi Merah Kilap">Dasi Merah Kilap</option>
+        <option value="Dasi Hitam Kupu-Kupu">Dasi Hitam Kupu-Kupu</option>
+        <option value="Dasi Hitam Pita Wanita">Dasi Hitam Pita Wanita</option>
+        <option value="Kursi Lipat Besar">Kursi Lipat Besar</option>
+        <option value="Kursi Lipat Kecil">Kursi Lipat Kecil</option>
+        <option value="Meja Lipat Besar">Meja Lipat Besar</option>
+        <option value="Meja Lipat Kecil">Meja Lipat Kecil</option>
+        <option value="Paket Hemat Outdoor">Paket Hemat Outdoor</option>
+        <option value="Paket Ekonomis Outdoor">Paket Ekonomis Outdoor</option>
+        <option value="Paket Premium Outdoor">Paket Premium Outdoor</option>
+        <option value="Paket Nongki Outdoor">Paket Nongki Outdoor</option>
+        <option value="Tripod Premium Bluetooth">Tripod Premium Bluetooth</option>
+      </select>
+
+      <label for="lama">Lama Penyewaan</label>
+      <input type="text" id="lama" name="lama" placeholder="Berapa Lama Kamu Sewa" required>
+
+      <label for="tanggaldisewa">Tanggal Penyewaan</label>
+      <input type="date" id="tanggaldisewa" name="tanggaldisewa" placeholder="Kapan Kamu Sewa" required>
+
+      <label>Gender</label>
+      <div class="gender-group">
+        <label><input type="radio" name="gender" value="Laki-Laki" required> Laki-Laki</label>
+        <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+      </div>
+
+      <div class="buttons">
+        <button type="reset">Reset</button>
+        <button type="submit">Kirim</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", function(e){
+      e.preventDefault();
+      const url = "https://script.google.com/macros/s/AKfycbzdpMHFaDK7V1aZFEIEyzRSG2JmyKFcHM5iMO-Gca-uCmQWuZfHrYZlHN70pLJus4g/exec"; // Ganti dengan URL Web App dari Google Apps Script
+
+      fetch(url, {
+        method: "POST",
+        body: new FormData(this)
+      })
+      .then(res => res.text())
+      .then(data => {
+        alert("Berhasil: " + data);
+        this.reset();
+      })
+      .catch(err => alert("Gagal mengirim: " + err));
+    });
+  </script>
+</body>
+</html>
